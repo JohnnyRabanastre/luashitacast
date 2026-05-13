@@ -21,6 +21,9 @@ local presidential_hairpin = {
 local dream_ribbon = {
     Head = 'Dream Ribbon',
 }
+local war_shinobi_gi = {
+    Body = 'War Shinobi Gi',
+}
 
 -- Set this to true to confirm that you actually read the README.md and set up the equipment and settings listed above correctly
 local i_can_read_and_follow_instructions_test = false
@@ -136,9 +139,12 @@ function gcmelee.DoDefault(max_hp_in_idle_with_regen_gear_equipped)
                 if (PresidentialHairpinJobs:contains(player.MainJob)) then gFunc.EquipSet('presidential_hairpin') end
             end
             gFunc.EquipSet('dream_ribbon')
+            if (player.MainJob == 'NIN') then
+                gFunc.EquipSet('war_shinobi_gi')
+            end
         end
     end
-
+    
     if (isDPS) then
         if (gcdisplay.IdleSet == 'Normal' or gcdisplay.IdleSet == 'Alternate' or gcdisplay.IdleSet == 'LowAcc' or gcdisplay.IdleSet == 'HighAcc') then
             if (player.Status == 'Engaged') then
@@ -377,7 +383,8 @@ function gcmelee.AppendSets(sets)
     sets.garden_bangles = garden_bangles
     sets.presidential_hairpin = presidential_hairpin
     sets.dream_ribbon = dream_ribbon
-
+    sets.war_shinobi_gi = war_shinobi_gi
+   
     return gcinclude.AppendSets(sets)
 end
 
